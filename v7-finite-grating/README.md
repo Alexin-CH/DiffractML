@@ -429,13 +429,12 @@ Details: `reports/experiments/E5-generalisation.md`.
 
 ## Next
 
-- The 60° campaign is queued (`reports/m2/start_fix2.sh`, remote tmux `fix2`):
-  repair 30°, p-pol study, lossless R+T gate, bare controls, 16 references on
-  one common cell, then rebuild + retrain. See
-  `reports/experiments/E7-oblique-ratio.md`.
-- p-pol at normal incidence: RCWA converges to ~0.055 above MEEP while MEEP
-  moves away with resolution. The resolution sweep and constant-ε contrast
-  ablation in stage A2 decide which side to trust.
+- The 60° campaign finished (see `reports/experiments/E8-60deg-campaign.md`):
+  held-out A 0.052 → 0.009 across 0°/30°/60° and s/p. The residual does **not**
+  transfer to an unseen angle, so illumination conditions must be in training.
+- p-pol at normal incidence is limited by RCWA energy non-conservation (up to
+  1.9 % for a lossless ε = 9 structure, converged in `nh`), not by truncation.
+- Dataset scale is still 8 geometries; generalisation vs N is the open question.
 - Use the effective-ε knob as an encoder target (`fill`, `ε_scale`) for the
   missing-ridge class.
 - Inverse design through the differentiable solver (its well-conditioned
