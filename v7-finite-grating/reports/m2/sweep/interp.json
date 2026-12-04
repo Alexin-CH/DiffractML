@@ -1,0 +1,199 @@
+{
+  "task": "interp",
+  "params": {
+    "data": "/home/alexin/Documents/Academic/Research/DiffractML/v7-finite-grating/scripts/../reports/m2/dataset_v2.npz",
+    "task": "interp",
+    "configs": "mlp_relu,film_tanh,cnn_tanh_wide",
+    "mode": "angle",
+    "epochs": 600,
+    "patience": 100,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "seeds": 3,
+    "draws": 5,
+    "device": "cuda",
+    "out": null
+  },
+  "results": [
+    {
+      "config": "mlp_relu",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.011009150184690952,
+      "T": 0.012744124978780746,
+      "A": 0.010914008133113384,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "mlp_relu",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.011580944992601871,
+      "T": 0.014323746785521507,
+      "A": 0.00918083731085062,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "mlp_relu",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.012980992905795574,
+      "T": 0.014599448069930077,
+      "A": 0.008482984267175198,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "mlp_relu",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.013393049128353596,
+      "T": 0.01823451742529869,
+      "A": 0.01427383441478014,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "mlp_relu",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.011628900654613972,
+      "T": 0.023496124893426895,
+      "A": 0.02332521416246891,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "mlp_relu",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.01144962664693594,
+      "T": 0.029967505484819412,
+      "A": 0.03141576424241066,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film_tanh",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.012196109630167484,
+      "T": 0.01354312989860773,
+      "A": 0.012091299518942833,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film_tanh",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.013010341674089432,
+      "T": 0.014718116261065006,
+      "A": 0.011340439319610596,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film_tanh",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.013425510376691818,
+      "T": 0.012751178815960884,
+      "A": 0.011183652095496655,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film_tanh",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.012959460727870464,
+      "T": 0.025331387296319008,
+      "A": 0.023968273773789406,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film_tanh",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.009434385225176811,
+      "T": 0.020819883793592453,
+      "A": 0.01782660186290741,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film_tanh",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.029435941949486732,
+      "T": 0.030978532508015633,
+      "A": 0.04571814835071564,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.012782828882336617,
+      "T": 0.012271619401872158,
+      "A": 0.013539733365178108,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.014819655567407608,
+      "T": 0.017146002501249313,
+      "A": 0.01907886564731598,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.0094740130007267,
+      "T": 0.01162472553551197,
+      "A": 0.009820579551160336,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.013133128173649311,
+      "T": 0.020952017977833748,
+      "A": 0.019652720540761948,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.012922301888465881,
+      "T": 0.02538442239165306,
+      "A": 0.023016110062599182,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.012775713577866554,
+      "T": 0.017959099262952805,
+      "A": 0.016184568405151367,
+      "n_train": 20,
+      "n_test": 64
+    }
+  ]
+}

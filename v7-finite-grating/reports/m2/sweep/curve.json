@@ -1,0 +1,89 @@
+{
+  "task": "curve",
+  "params": {
+    "data": "/home/alexin/Documents/Academic/Research/DiffractML/v7-finite-grating/scripts/../reports/m2/dataset_v2.npz",
+    "task": "curve",
+    "configs": "mlp_relu,cnn_tanh_wide",
+    "mode": "lam",
+    "epochs": 400,
+    "patience": 100,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "seeds": 3,
+    "draws": 5,
+    "device": "cuda",
+    "out": null
+  },
+  "results": [
+    {
+      "config": "mlp_relu",
+      "n_train": 1,
+      "A_mean": 0.27049044768015545,
+      "A_std": 0.21374660554792216,
+      "n_runs": 15
+    },
+    {
+      "config": "mlp_relu",
+      "n_train": 2,
+      "A_mean": 0.16137659723560016,
+      "A_std": 0.18029858093093765,
+      "n_runs": 15
+    },
+    {
+      "config": "mlp_relu",
+      "n_train": 3,
+      "A_mean": 0.09225176541755596,
+      "A_std": 0.1376394303261121,
+      "n_runs": 15
+    },
+    {
+      "config": "mlp_relu",
+      "n_train": 4,
+      "A_mean": 0.021970075058440366,
+      "A_std": 0.019284286830384058,
+      "n_runs": 15
+    },
+    {
+      "config": "mlp_relu",
+      "n_train": 6,
+      "A_mean": 0.009922254830598831,
+      "A_std": 0.0009896754789275183,
+      "n_runs": 15
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "n_train": 1,
+      "A_mean": 0.053914066900809604,
+      "A_std": 0.007969642921346025,
+      "n_runs": 15
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "n_train": 2,
+      "A_mean": 0.036926510433355965,
+      "A_std": 0.00958736508118537,
+      "n_runs": 15
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "n_train": 3,
+      "A_mean": 0.03132597288737694,
+      "A_std": 0.013741567157157391,
+      "n_runs": 15
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "n_train": 4,
+      "A_mean": 0.020747281052172183,
+      "A_std": 0.009931093849990908,
+      "n_runs": 15
+    },
+    {
+      "config": "cnn_tanh_wide",
+      "n_train": 6,
+      "A_mean": 0.012275081189970175,
+      "A_std": 0.0016984715977933671,
+      "n_runs": 15
+    }
+  ]
+}
