@@ -219,26 +219,50 @@ def load_bare_control(bare_dir: Optional[str], angle_deg: float, pol: str,
 
 
 def ratio_correct(ref: dict, bare: dict, *, angle_deg: float, pol: str,
-                  n_sub: float = 1.5, floor: float = 1e-3) -> dict:
-    """Divide the cell's instrument response out of a structure reference.
+                  n_sub: float = 1.5, mode: str = "additive") -> dict:
+    """Remove the cell's instrument response from a structure reference.
 
-    ``R = R0 * R_struct / R_bare`` (and likewise T), so the incident-flux
-    calibration drops out and the result is the unbiased aperture/padding
-    mixture that :func:`deembed` expects.  A channel whose bare value is below
-    ``floor`` keeps its raw value: the ratio is ill-conditioned there (p-pol
-    near Brewster, where the instrument reflection dominates).
+    The bare control measures the same cell without the aperture, so the
+    difference between the structure and the control isolates the aperture's
+    contribution to the measured mixture.
+
+    ``mode="additive"`` (default) removes the offset
+    ``R = R0 + (R_struct - R_bare)``: this is stable when the bare value is
+    dominated by a spurious instrument floor, which is what happens to p-pol
+    near Brewster (Fresnel R = 0.0018 against a measured 0.0123).  The
+    multiplicative form ``R = R0 * R_struct / R_bare`` assumes the bias is a
+    gain and amplifies by ``R0/R_bare`` there, so it is only available
+    explicitly.
+
+    The result is the unbiased aperture/padding mixture of the measured cell;
+    it is *not* de-embedded (see ``_prepare_pair``).
     """
     R0, T0 = bare_substrate(angle_deg, pol, n_sub)
     Rb = np.interp(ref["wl_um"], bare["wl_um"], bare["R"])
     Tb = np.interp(ref["wl_um"], bare["wl_um"], bare["T"])
     R = np.asarray(ref["R"], dtype=float)
     T = np.asarray(ref["T"], dtype=float)
-    Rc = np.where(Rb > floor, R0 * R / np.maximum(Rb, floor), R)
-    Tc = np.where(Tb > floor, T0 * T / np.maximum(Tb, floor), T)
+    if mode == "multiplicative":
+        Rc = R0 * R / np.maximum(Rb, 1e-3)
+        Tc = T0 * T / np.maximum(Tb, 1e-3)
+    else:
+        Rc = R0 + (R - Rb)
+        Tc = T0 + (T - Tb)
     out = dict(ref)
     out.update({"R": Rc, "T": Tc, "A": 1.0 - Rc - Tc,
                 "R_raw": R, "T_raw": T, "R_bare": Rb, "T_bare": Tb})
     return out
+
+
+def reference_pad(ref: dict) -> float:
+    """Pad (µm) used by the reference cell, flat or per-run meta."""
+    meta = ref.get("meta", {}).get("fdtd_meta", {})
+    if "pad" in meta:
+        return float(meta["pad"])
+    runs = meta.get("runs") or []
+    if runs:
+        return float(runs[0].get("pad", np.nan))
+    return float("nan")
 
 
 # --------------------------------------------------------------------------- #

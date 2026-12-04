@@ -26,7 +26,7 @@ import numpy as np  # noqa: E402
 
 from benchmark import (  # noqa: E402
     deembed_reference, deembed_rcwa, load_bare_control, load_reference,
-    reference_sx,
+    reference_pad, reference_sx,
 )
 from m2_data import (  # noqa: E402
     FEATURE_NAMES, RCWA_CFG, build_example, reference_base,
@@ -58,20 +58,25 @@ def parse(argv=None):
 def _prepare_pair(ref, res, angle, pol, n_sub, bare=None):
     """Prepare the (MEEP, RCWA) spectra for comparison.
 
-    With a matched bare-substrate control the oblique reference is
-    ratio-corrected and then de-embedded like the normal-incidence one: the
-    correction removes the cell's instrument response, so the remaining
-    quantity is the aperture/padding mixture the area-weighting expects.
-    Without a control we keep the legacy policy (de-embed at 0°, raw at
-    oblique), which is what the E5 dataset used.
+    * normal incidence: de-embed both — the area-weighted extrapolation is
+      valid there and has been the baseline since M1;
+    * oblique with a bare control: remove the cell's instrument response from
+      MEEP and compare against the *raw* RCWA cell.  Both are then the same
+      quantity — the aperture/padding mixture of a padded cell — which is the
+      only comparison that holds at oblique: the de-embedding extrapolation
+      assumes the aperture is a small perturbation of the padding, and for a
+      5-6 µm patch at 60 deg it is not (it produces T < 0);
+    * oblique without a control: raw against raw (the E5 policy).
     """
-    if bare is not None and abs(angle) > 1e-9:
+    if abs(angle) < 1e-9:
+        return deembed_reference(ref), deembed_rcwa(res, angle, pol, n_sub)
+    if bare is not None:
         from benchmark import ratio_correct
 
         ref_c = ratio_correct(ref, bare, angle_deg=angle, pol=pol, n_sub=n_sub)
-        return deembed_reference(ref_c), deembed_rcwa(res, angle, pol, n_sub)
-    if abs(angle) < 1e-9:
-        return deembed_reference(ref), deembed_rcwa(res, angle, pol, n_sub)
+        raw = dict(res)
+        raw["A"] = 1.0 - res["R"] - res["T"]
+        return ref_c, raw
     ref_d = dict(ref)
     ref_d["A"] = 1.0 - ref["R"] - ref["T"]
     raw = dict(res)
@@ -102,15 +107,22 @@ def main(argv=None):
 
                 bare = load_bare_control(a.bare_dir, angle, pol,
                                          reference_sx(ref))
+                # Match the RCWA supercell padding to the MEEP cell, so the two
+                # sides are the same aperture/padding mixture.
+                pad = reference_pad(ref)
+                cfg_ref = RCWAConfig(
+                    device=a.device,
+                    **{**RCWA_CFG,
+                       "padding_um": pad if np.isfinite(pad) else RCWA_CFG["padding_um"]})
                 res = spectrum_supercell(
-                    spec, wl, cfg, pol=pol, angle_deg=angle,
+                    spec, wl, cfg_ref, pol=pol, angle_deg=angle,
                     tin_dataset=a.tin_dataset,
                 )
                 ref_d, rcwa_d = _prepare_pair(
                     ref, res, angle, pol, spec.substrate_index, bare=bare)
                 if bare is not None and abs(angle) > 1e-9:
-                    print(f"  [{idx:03d} {pol} {angle:g}deg] ratio-corrected "
-                          f"with bare control", flush=True)
+                    print(f"  [{idx:03d} {pol} {angle:g}deg] instrument-"
+                          f"corrected (pad {pad:.2f})", flush=True)
 
                 X, Yr, Ya, Raw = build_example(spec, wl, rcwa_d, ref_d)
                 # condition the spectrum on the illumination
