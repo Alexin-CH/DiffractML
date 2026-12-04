@@ -112,18 +112,21 @@ fi
 
 # ------------------------------------------------------------------ D ------ #
 conda activate rcwa-v7 || { log "D: rcwa-v7 missing"; exit 1; }
-cp -n "$DEST"/* reports/m2/data140_fix/ 2>/dev/null
+# Assemble the union archive: 0 deg (untouched) + repaired 30 deg + 60 deg.
+# Building from data140_fix alone silently drops every 0 deg reference.
+UNION=reports/m2/data140_v2
+mkdir -p "$UNION"
+cp -n reports/m2/data140/m2_*_[sp].csv reports/m2/data140/m2_*_[sp].json "$UNION"/ 2>/dev/null
+cp -n reports/m2/data140_fix/* "$UNION"/ 2>/dev/null
+cp -n "$DEST"/* "$UNION"/ 2>/dev/null
+log "D: union archive $(ls "$UNION"/*.json | wc -l)/48 references"
 log "D: building datasets (rcwa-v7) and retraining"
-$PY scripts/build_m2_dataset.py --angles 0 30 --pols s p --specs $SPECS \
-    --data-dir reports/m2/data140_fix \
-    --out reports/m2/dataset_gen_fix.npz >>"$LOG" 2>&1
-log "D: 0/30 dataset rc=$?"
 $PY scripts/build_m2_dataset.py --angles 0 30 60 --pols s p --specs $SPECS \
-    --data-dir reports/m2/data140_fix --bare-dir reports/m2/bare \
-    --out reports/m2/dataset_gen60.npz >>"$LOG" 2>&1
-log "D: 0/30/60 dataset rc=$?"
-$PY scripts/train_m2.py --data reports/m2/dataset_gen60.npz --epochs 800 \
+    --data-dir "$UNION" --bare-dir reports/m2/bare \
+    --out reports/m2/dataset_v2.npz >>"$LOG" 2>&1
+log "D: dataset rc=$?"
+$PY scripts/train_m2.py --data reports/m2/dataset_v2.npz --epochs 800 \
     --hidden 128 --depth 4 --weight-decay 1e-3 --patience 150 --device cuda \
-    --tag gen60 --out-dir reports/m2/gen60 >>"$LOG" 2>&1
+    --tag v2 --out-dir reports/m2/v2 >>"$LOG" 2>&1
 log "D: training rc=$?"
 log "=== start_fix2 finished ==="
