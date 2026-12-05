@@ -156,6 +156,11 @@ REGISTRY = {
     "attn_d48":      (TinyAttn, dict(d=48, heads=2, layers=2), True),
     "attn_d32":      (TinyAttn, dict(d=32, heads=2, layers=2), True),
     "attn_d48_l3":   (TinyAttn, dict(d=48, heads=2, layers=3), True),
+    # winners of the E9 search, kept as named configs for later certification
+    "cnn_best":      (SpectralCNN, dict(hidden=96, n_conv=4, kernel=3,
+                                        act="silu"), True),
+    "cnn_top":       (SpectralCNN, dict(hidden=128, n_conv=3, kernel=5,
+                                        act="tanh"), True),
 }
 
 
