@@ -303,7 +303,8 @@ def task_curve(d, names, a):
     lam = np.arange(N_WL)
     out = []
     for name in names:
-        for n_tr in (1, 2, 3, 4, 6):
+        sizes = [n for n in (1, 2, 3, 4, 6, 8, 10, 12) if n <= len(pool)]
+        for n_tr in sizes:
             errs = []
             for draw in range(a.draws):
                 rng = np.random.default_rng(1000 + draw)

@@ -432,9 +432,10 @@ Details: `reports/experiments/E5-generalisation.md`.
 - Architecture is saturated (E9): 1000+ sampled configs, best-to-median gap
   below the fold noise. The levers are data and, for unseen angles, a
   convolutional spectral prior (`cnn silu 96/4/3`).
-- Next campaign: **four more geometries** (~2 days each on the remote) to
-  continue the learning curve, which is still falling 2× between N = 4 and
-  N = 6.
+- Next campaign (**queued**, `reports/m2/start_scale.sh`): five more geometries
+  — specs 2, 7, 11, 17, 20 — at 0/30/60 × s/p (30 references, ~7 days). Spec 17
+  is the widest (8.21 µm), so the 60° common cell grows to `sx = 15.21` with
+  fresh bare controls; the lossless gate re-runs in that cell before the batch.
 - 15°/45° references (~8 days) would turn the single-point angle-interpolation
   test into a curve; deferred until the geometry set is larger.
 - Use the effective-ε knob as an encoder target (`fill`, `ε_scale`) for the
