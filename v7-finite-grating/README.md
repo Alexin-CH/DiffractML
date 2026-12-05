@@ -429,12 +429,14 @@ Details: `reports/experiments/E5-generalisation.md`.
 
 ## Next
 
-- The 60° campaign finished (see `reports/experiments/E8-60deg-campaign.md`):
-  held-out A 0.052 → 0.009 across 0°/30°/60° and s/p. The residual does **not**
-  transfer to an unseen angle, so illumination conditions must be in training.
-- p-pol at normal incidence is limited by RCWA energy non-conservation (up to
-  1.9 % for a lossless ε = 9 structure, converged in `nh`), not by truncation.
-- Dataset scale is still 8 geometries; generalisation vs N is the open question.
+- Architecture is saturated (E9): 1000+ sampled configs, best-to-median gap
+  below the fold noise. The levers are data and, for unseen angles, a
+  convolutional spectral prior (`cnn silu 96/4/3`).
+- Next campaign: **four more geometries** (~2 days each on the remote) to
+  continue the learning curve, which is still falling 2× between N = 4 and
+  N = 6.
+- 15°/45° references (~8 days) would turn the single-point angle-interpolation
+  test into a curve; deferred until the geometry set is larger.
 - Use the effective-ε knob as an encoder target (`fill`, `ε_scale`) for the
   missing-ridge class.
 - Inverse design through the differentiable solver (its well-conditioned

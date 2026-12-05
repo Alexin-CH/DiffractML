@@ -1,0 +1,524 @@
+{
+  "task": "interp",
+  "params": {
+    "data": "/home/alexin/Documents/Academic/Research/DiffractML/v7-finite-grating/scripts/../reports/m2/dataset_v2.npz",
+    "task": "interp",
+    "configs": "mlp_tanh",
+    "mode": "angle",
+    "epochs": 600,
+    "patience": 100,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "seeds": 5,
+    "draws": 5,
+    "device": "cuda",
+    "out": "reports/m2/sweep/interp_angle_top.json",
+    "random": 0,
+    "search_seed": 0,
+    "from_json": "reports/m2/sweep/top_local.json",
+    "top": 5,
+    "budget_min": 1000000000.0
+  },
+  "results": [
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.009867643937468529,
+      "T": 0.011594030074775219,
+      "A": 0.010052350349724293,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.01060404907912016,
+      "T": 0.012729676440358162,
+      "A": 0.009667711332440376,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.010785630904138088,
+      "T": 0.01262576226145029,
+      "A": 0.011449097655713558,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "full",
+      "seed": 3,
+      "R": 0.010950041003525257,
+      "T": 0.012766135856509209,
+      "A": 0.011703254655003548,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "full",
+      "seed": 4,
+      "R": 0.011284497566521168,
+      "T": 0.012265781871974468,
+      "A": 0.010542251169681549,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.012362750247120857,
+      "T": 0.02374003455042839,
+      "A": 0.01880602352321148,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.015460081398487091,
+      "T": 0.025653300806879997,
+      "A": 0.01969827339053154,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.014768765307962894,
+      "T": 0.024377111345529556,
+      "A": 0.019130976870656013,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "angle",
+      "seed": 3,
+      "R": 0.0162668377161026,
+      "T": 0.02937908284366131,
+      "A": 0.02909909002482891,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"tanh\", \"hidden\": 128, \"kernel\": 5, \"n_conv\": 3}",
+      "variant": "angle",
+      "seed": 4,
+      "R": 0.014373233541846275,
+      "T": 0.021088222041726112,
+      "A": 0.018947426229715347,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.015714827924966812,
+      "T": 0.014211324974894524,
+      "A": 0.01546467375010252,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.013507927767932415,
+      "T": 0.012232248671352863,
+      "A": 0.01369671430438757,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.01568162627518177,
+      "T": 0.012869038619101048,
+      "A": 0.01654052734375,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "full",
+      "seed": 3,
+      "R": 0.012690931558609009,
+      "T": 0.012600254267454147,
+      "A": 0.012588714249432087,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "full",
+      "seed": 4,
+      "R": 0.013788570649921894,
+      "T": 0.013653852045536041,
+      "A": 0.012232482433319092,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.012155499309301376,
+      "T": 0.02033756487071514,
+      "A": 0.013507407158613205,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.010242780670523643,
+      "T": 0.022247979417443275,
+      "A": 0.02044115774333477,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.01268231775611639,
+      "T": 0.015816757455468178,
+      "A": 0.013887143693864346,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "angle",
+      "seed": 3,
+      "R": 0.010671348311007023,
+      "T": 0.021172909066081047,
+      "A": 0.016159897670149803,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "cnn:{\"act\": \"silu\", \"hidden\": 96, \"kernel\": 3, \"n_conv\": 4}",
+      "variant": "angle",
+      "seed": 4,
+      "R": 0.010547283105552197,
+      "T": 0.01622595451772213,
+      "A": 0.011096510104835033,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.013193877413868904,
+      "T": 0.013426409102976322,
+      "A": 0.0119100296869874,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.013036678545176983,
+      "T": 0.014398118481040001,
+      "A": 0.01303874421864748,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.012252616696059704,
+      "T": 0.0140090836212039,
+      "A": 0.011926579289138317,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "full",
+      "seed": 3,
+      "R": 0.01219523698091507,
+      "T": 0.013489882461726665,
+      "A": 0.01367744617164135,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "full",
+      "seed": 4,
+      "R": 0.011301095597445965,
+      "T": 0.012814294546842575,
+      "A": 0.010547098703682423,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.015800978988409042,
+      "T": 0.023720156401395798,
+      "A": 0.01865880936384201,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.016955001279711723,
+      "T": 0.021324878558516502,
+      "A": 0.011493301950395107,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.022108782082796097,
+      "T": 0.01792171411216259,
+      "A": 0.022933222353458405,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "angle",
+      "seed": 3,
+      "R": 0.019866790622472763,
+      "T": 0.01942664012312889,
+      "A": 0.019913803786039352,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"tanh\", \"depth\": 6, \"emb\": 32, \"hidden\": 192}",
+      "variant": "angle",
+      "seed": 4,
+      "R": 0.021579626947641373,
+      "T": 0.017719751223921776,
+      "A": 0.01878131926059723,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.011281742714345455,
+      "T": 0.013377293944358826,
+      "A": 0.00949071254581213,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.013723524287343025,
+      "T": 0.013670441694557667,
+      "A": 0.011733176186680794,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.013471881859004498,
+      "T": 0.012210438027977943,
+      "A": 0.011672835797071457,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "full",
+      "seed": 3,
+      "R": 0.012631534598767757,
+      "T": 0.013987341895699501,
+      "A": 0.011006774380803108,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "full",
+      "seed": 4,
+      "R": 0.012405822053551674,
+      "T": 0.013530459254980087,
+      "A": 0.01156056672334671,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.014930528588593006,
+      "T": 0.018834980204701424,
+      "A": 0.020391233265399933,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.009912665002048016,
+      "T": 0.014377759769558907,
+      "A": 0.012278713285923004,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.012615683488547802,
+      "T": 0.017088646069169044,
+      "A": 0.01444306317716837,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "angle",
+      "seed": 3,
+      "R": 0.012378714047372341,
+      "T": 0.018863050267100334,
+      "A": 0.012163758277893066,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 256}",
+      "variant": "angle",
+      "seed": 4,
+      "R": 0.011544990353286266,
+      "T": 0.021518835797905922,
+      "A": 0.02090662159025669,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "full",
+      "seed": 0,
+      "R": 0.010984471067786217,
+      "T": 0.01196985226124525,
+      "A": 0.009769356809556484,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "full",
+      "seed": 1,
+      "R": 0.012454553507268429,
+      "T": 0.01538025587797165,
+      "A": 0.010150584392249584,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "full",
+      "seed": 2,
+      "R": 0.015342929400503635,
+      "T": 0.01069461926817894,
+      "A": 0.012301837094128132,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "full",
+      "seed": 3,
+      "R": 0.013039786368608475,
+      "T": 0.018590394407510757,
+      "A": 0.015548033639788628,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "full",
+      "seed": 4,
+      "R": 0.011913294903934002,
+      "T": 0.013742552138864994,
+      "A": 0.011759215965867043,
+      "n_train": 30,
+      "n_test": 192
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "angle",
+      "seed": 0,
+      "R": 0.013027320615947247,
+      "T": 0.017390746623277664,
+      "A": 0.012256172485649586,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "angle",
+      "seed": 1,
+      "R": 0.018246056511998177,
+      "T": 0.018035616725683212,
+      "A": 0.020927902311086655,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "angle",
+      "seed": 2,
+      "R": 0.016727382317185402,
+      "T": 0.0230198185890913,
+      "A": 0.013913440518081188,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "angle",
+      "seed": 3,
+      "R": 0.014106431044638157,
+      "T": 0.018016867339611053,
+      "A": 0.01697009801864624,
+      "n_train": 20,
+      "n_test": 64
+    },
+    {
+      "config": "film:{\"act\": \"relu\", \"depth\": 6, \"emb\": 16, \"hidden\": 128}",
+      "variant": "angle",
+      "seed": 4,
+      "R": 0.01720525324344635,
+      "T": 0.021036632359027863,
+      "A": 0.03051070123910904,
+      "n_train": 20,
+      "n_test": 64
+    }
+  ]
+}

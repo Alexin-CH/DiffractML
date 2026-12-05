@@ -413,7 +413,8 @@ def task_search(d, a):
 def task_top(d, a):
     if not a.from_json:
         raise SystemExit("--task top needs --from-json")
-    src = json.load(open(a.from_json))["rows"]
+    src = json.load(open(a.from_json))
+    src = src.get("rows") or src.get("results")
     src = sorted(src, key=lambda r: r["mean"]["A"])[:a.top]
     labels = [r["label"] for r in src]
     print(f"certifying the best {len(labels)} with {a.seeds} seeds", flush=True)
@@ -429,6 +430,11 @@ def main(argv=None):
         names = ["gbm", "gp"]
     else:
         names = [s.strip() for s in a.configs.split(",") if s.strip()]
+    if a.from_json:
+        src = json.load(open(a.from_json))
+        src = src.get("rows") or src.get("results")
+        src = sorted(src, key=lambda r: r["mean"]["A"])[:a.top]
+        names = [r.get("label") or r.get("config") for r in src]
 
     out = a.out or os.path.join(_HERE, "..", "reports", "m2", "sweep",
                                 f"{a.task}"
@@ -460,8 +466,11 @@ def main(argv=None):
         res = task_interp(d, names, a)
 
     with open(out, "w") as fh:
-        json.dump({"task": a.task, "params": vars(a), "results": res}, fh,
-                  indent=2, default=str)
+        payload = {"task": a.task, "params": vars(a)}
+        # the search writes incrementally under "rows"; keep that key so a
+        # finished run can still be resumed / re-certified
+        payload["rows" if a.task == "search" else "results"] = res
+        json.dump(payload, fh, indent=2, default=str)
     print(f"\nwrote {os.path.normpath(out)} in {time.time() - t0:.0f}s")
     return 0
 
