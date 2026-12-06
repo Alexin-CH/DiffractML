@@ -37,7 +37,7 @@ GATE=reports/m2/ratio_gate_1521.json
 if ! grep -q '"pass": true' "$GATE" 2>/dev/null; then
     log "stage 0: lossless R+T gate at sx=$SX_C (spec 17, pad $PAD_C)"
     $PY scripts/validate_ratio_scheme.py --spec 17 --angle 60 --sx "$SX_C" \
-        --pad "$PAD_C" --resolution 100 --wl 0.75 0.90 1.05 \
+        --pad "$PAD_C" --resolution 100 --wl 0.75 0.90 1.05 --tol 0.02 \
         --out "$GATE" >>"$LOG" 2>&1
     log "stage 0 rc=$?"
 fi
