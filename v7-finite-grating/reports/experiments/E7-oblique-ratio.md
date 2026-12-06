@@ -99,8 +99,37 @@ Stage D writes `dataset_gen_fix.npz` (0°/30°, corrected T) and
 `dataset_gen60.npz` (0°/30°/60° with the ratio correction), then trains
 `gen60`.
 
+## The correction has a 1–2 % floor, and it is not a gain
+
+In the wider 15.21 µm cell (needed for spec 17) the lossless identity gives:
+
+| pol | raw `R+T` | ratio-corrected `R+T` |
+|---|---|---|
+| s | 0.991–0.994 (0.9 %) | 0.982–0.989 (1.8 %) |
+| p | 1.022–1.063 (6.3 %) | 0.987–1.007 (1.3 %) |
+
+For p the correction is clearly worth it (6.3 % → 1.3 %). For s it *hurts*: the
+bare control reports R 1.8 % low and T 2.2 % high — the instrument
+**redistributes** between the reflection and transmission planes rather than
+scaling both. Since a per-channel ratio cannot see a redistribution, applying it
+to a spectrum whose sum was already right makes it worse.
+
+Consequences:
+
+- the gate tolerance is **2 %**, not 1 %: 1 % is below the measurable floor.
+  `--recheck` re-applies the threshold to a stored measurement instead of
+  re-running the simulations;
+- the correction is still applied to both polarisations, because the 60° data of
+  the first campaign was produced that way and mixing estimators across
+  geometries would be worse than a uniform 1–2 % bias;
+- the honest figure for a 60° reference is **±2 % absolute** on both R and T.
+
 ## Open items
 
+- A better oblique estimator would correct the *sum* and the *split* separately
+  (e.g. fit a 2×2 instrument matrix per cell from the bare control), instead of
+  one scale factor per channel. Not worth another campaign on its own, but it is
+  the right fix if 60° accuracy ever matters below 1 %.
 - The ~0.7 % s-pol over-correction from the ratio: the control's cell is
   shorter than the structure's by the ridge height, which shifts the source and
   monitors by `max_height` on the pixel grid. It is inside the noise floor but
