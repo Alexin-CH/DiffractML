@@ -429,15 +429,16 @@ Details: `reports/experiments/E5-generalisation.md`.
 
 ## Next
 
-- Architecture is saturated (E9): 1000+ sampled configs, best-to-median gap
-  below the fold noise. The levers are data and, for unseen angles, a
-  convolutional spectral prior (`cnn silu 96/4/3`).
-- Next campaign (**queued**, `reports/m2/start_scale.sh`): five more geometries
-  — specs 2, 7, 11, 17, 20 — at 0/30/60 × s/p (30 references, ~7 days). Spec 17
-  is the widest (8.21 µm), so the 60° common cell grows to `sx = 15.21` with
-  fresh bare controls; the lossless gate re-runs in that cell before the batch.
-- 15°/45° references (~8 days) would turn the single-point angle-interpolation
-  test into a curve; deferred until the geometry set is larger.
+- The dataset is now 13 geometries (E10). The learning curve is **flat from
+  N ≈ 6–8**, so more geometries are no longer the lever; adding five bought
+  ~12 %.
+- Remaining error is set by the reference: ±2 % instrument bias at 60° and a
+  1–2 % RCWA energy non-conservation for lossless high-contrast structures.
+  The next accuracy step is a 2×2 instrument model for oblique cells, not more
+  data.
+- If angular coverage matters, 15°/45° references (~8 days) are the better
+  spend: `cnn_best` interpolates to 0.0139 at an unseen angle against 0.0245
+  for the MLP, and that is the axis with headroom.
 - Use the effective-ε knob as an encoder target (`fill`, `ε_scale`) for the
   missing-ridge class.
 - Inverse design through the differentiable solver (its well-conditioned
